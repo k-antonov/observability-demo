@@ -9,6 +9,10 @@ management:
         include: prometheus
   metrics:
     distribution:
+      slo:
+        http:
+          server:
+            requests: 1s
       percentiles-histogram:
         http:
           server:
