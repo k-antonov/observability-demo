@@ -2,6 +2,8 @@ package com.example.observability
 
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RestController
+import org.springframework.http.HttpStatus
+import org.springframework.web.server.ResponseStatusException
 import kotlin.random.Random
 
 @RestController
@@ -21,6 +23,9 @@ class ApiController {
             random.nextLong(20, 120)
         }
         Thread.sleep(delayMs)
+        if (random.nextDouble() < 0.3) {
+            throw ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "simulated error")
+        }
         return ApiResponse(message = "slow", delayMs = delayMs)
     }
 }
